@@ -60,7 +60,7 @@ docker compose exec web python manage.py seed_demo
 
 ## Comptes de démonstration
 
-Créés par `python manage.py seed_demo`. Mot de passe commun : **`Demo-Panier-2026`**
+Créés par `python manage.py seed_demo` (commande du module `lots`). Mot de passe commun : **`Demo-Panier-2026`**
 
 | Profil | E-mail | Particularité |
 |---|---|---|
@@ -77,9 +77,12 @@ Pour créer un compte Coordination réel (RG-13, pas d'inscription pour ce profi
 ## Tests
 
 ```bash
-python manage.py test apps           # 81 tests
+python manage.py test apps           # 85 tests
+coverage run manage.py test apps && coverage report   # 96 %
 ruff check . && ruff format --check .
 ```
+
+Le test de charge HTTP (`python manage.py test_de_charge`) et l'audit d'accessibilité (`scripts/audit_accessibilite.py`) sont décrits, avec leurs résultats, dans `docs/verifications.md`.
 
 Le test `apps/lots/tests/test_concurrency.py` lance cinq réservations simultanées du même lot dans cinq fils d'exécution et vérifie qu'une seule réussit. Il exige PostgreSQL : il est ignoré sous SQLite.
 
@@ -113,6 +116,7 @@ Les règles métier sensibles sont dans `apps/lots/services.py` : les vues ne mo
 | F-10 | Générer une attestation de don | `certificates/services.py`, `certificates/pdf.py` | `certificates/tests/test_certificates.py` |
 | F-11 | Confirmer la remise | `lots/services.py` (`confirm_handover`) | `lots/tests/test_handover_and_tracking.py` (HandoverTests) |
 | F-12 | Redéclarer le dernier lot | `lots/views_merchant.py` (`redeclare`) | `lots/tests/test_merchant.py` (RedeclareTests) |
+| F-10 | Contenu du PDF identique aux chiffres calculés | `certificates/pdf.py` | `certificates/tests/test_certificates.py` (CertificatePdfContentTests) |
 | F-13 | Consulter le bilan du trimestre | `summaries/services.py`, `summaries/views.py` | `summaries/tests/test_summary.py` |
 | F-14 | Annuler une réservation | `lots/services.py` (`cancel_reservation`) | `lots/tests/test_association.py` (CollectAndCancelTests) |
 | RG-03 | Fin des créneaux de retrait | `lots/models.py` (`expire_past_slots`), script `close_expired_lots` | `lots/tests/test_expiry.py` |
@@ -129,6 +133,7 @@ Les règles métier sensibles sont dans `apps/lots/services.py` : les vues ne mo
 | `DJANGO_SECRET_KEY` | Une clé longue et aléatoire |
 | `DJANGO_ALLOWED_HOSTS` | Le domaine Railway de l'application |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://` suivi du même domaine |
+| `PANIER_TERRITORY`, `PANIER_SIGNATURE_CITY` | Facultatifs : territoire du réseau et ville de signature des attestations (par défaut l'Essonne et Évry-Courcouronnes) |
 
 4. Fin des créneaux (RG-03) : ajouter une tâche planifiée qui exécute `python manage.py close_expired_lots` toutes les quinze minutes. Les écrans vérifient aussi l'heure du créneau à l'affichage : un lot expiré n'est jamais proposé, même sans la tâche.
 
