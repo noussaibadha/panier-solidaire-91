@@ -93,3 +93,39 @@ class CertificateTests(TestCase):
     def test_merchant_cannot_generate(self):
         self.client.force_login(self.merchant.user)
         self.assertEqual(self.client.get(reverse("certificates:form")).status_code, 403)
+
+
+class CertificatePdfContentTests(TestCase):
+    """Intégrité (partie 1.2) : le PDF reprend exactement les chiffres calculés par la requête."""
+
+    def test_pdf_text_matches_preview(self):
+        from io import BytesIO
+
+        from pypdf import PdfReader
+
+        from apps.certificates.pdf import render_certificate
+        from apps.certificates.services import issue_certificate
+
+        merchant = make_merchant(name="Boulangerie Ferrier")
+        today = timezone.localdate()
+        for value, kg in (("24.00", "8.0"), ("12.50", "4.5")):
+            collect(make_lot(merchant, declared_value=value, estimated_weight_kg=kg))
+        preview = build_preview(merchant, today - timedelta(days=7), today)
+        certificate = issue_certificate(preview, issued_by=make_coordination())
+        text = " ".join(page.extract_text() for page in PdfReader(BytesIO(render_certificate(certificate))).pages)
+        text = text.replace("\u202f", " ").replace("\xa0", " ")
+        self.assertEqual(preview.total_value, Decimal("36.50"))
+        self.assertIn("36,50 €", text)
+        self.assertIn("12,5 kg", text)
+        self.assertIn("Boulangerie Ferrier", text)
+        self.assertIn(str(preview.lot_count), text)
+
+
+class TerritoryTests(TestCase):
+    """Partie 1.3 : le territoire vient de la configuration, pas du code."""
+
+    def test_territory_is_configurable(self):
+        from django.test import override_settings
+
+        with override_settings(NETWORK_TERRITORY="la Seine-et-Marne"):
+            self.assertContains(self.client.get(reverse("accounts:login")), "associations de la Seine-et-Marne")
