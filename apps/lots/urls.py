@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views_association, views_merchant
+from . import views_association, views_coordination, views_merchant
 
 app_name = "lots"
 
@@ -11,6 +11,7 @@ urlpatterns = [
     path("commerce/declarer/etape-<int:step>/", views_merchant.declare_step, name="declare"),
     path("commerce/declarer/abandonner/", views_merchant.declare_cancel, name="declare_cancel"),
     path("commerce/redeclarer/", views_merchant.redeclare, name="redeclare"),
+    path("commerce/lots/<int:pk>/remise/", views_merchant.confirm_handover, name="handover"),
     # Association
     path("association/lots/", views_association.available_lots, name="available"),
     path("association/lots/<int:pk>/", views_association.association_lot_detail, name="association_detail"),
@@ -18,4 +19,6 @@ urlpatterns = [
     path("association/lots/<int:pk>/collecter/", views_association.collect, name="collect"),
     path("association/lots/<int:pk>/annuler/", views_association.cancel, name="cancel"),
     path("association/reservations/", views_association.my_reservations, name="my_reservations"),
+    # Coordination
+    path("coordination/lots/", views_coordination.all_lots, name="all"),
 ]
