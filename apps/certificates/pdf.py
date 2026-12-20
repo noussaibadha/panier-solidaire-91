@@ -9,6 +9,7 @@ from datetime import date
 from decimal import Decimal
 from io import BytesIO
 
+from django.conf import settings
 from django.utils import formats, timezone
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -56,7 +57,8 @@ def render_certificate(certificate) -> bytes:
         Paragraph(
             f"La coordination du Panier Solidaire 91 atteste que <b>{merchant.name}</b> "
             f"({merchant.address}, {merchant.commune}) a effectué des dons alimentaires au bénéfice "
-            f"d'associations d'aide alimentaire de l'Essonne, du <b>{_date(certificate.period_start)}</b> "
+            f"d'associations d'aide alimentaire de {settings.NETWORK_TERRITORY}, "
+            f"du <b>{_date(certificate.period_start)}</b> "
             f"au <b>{_date(certificate.period_end)}</b>.",
             body,
         ),
@@ -119,7 +121,7 @@ def render_certificate(certificate) -> bytes:
         )
     story += [
         Spacer(1, 4 * mm),
-        Paragraph(f"Fait à Évry-Courcouronnes, le {_date(issued.date())}.", body),
+        Paragraph(f"Fait à {settings.NETWORK_SIGNATURE_CITY}, le {_date(issued.date())}.", body),
         Paragraph(f"Attestation n° {certificate.pk}, émise par la coordination du Panier Solidaire 91.", small),
     ]
     doc.build(story)

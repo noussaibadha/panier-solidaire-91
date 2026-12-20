@@ -1,4 +1,11 @@
+from django.conf import settings
+
 from .models import Registration
+
+
+def network(request):
+    """Territoire et ville de signature, lus dans la configuration."""
+    return {"territory": settings.NETWORK_TERRITORY, "signature_city": settings.NETWORK_SIGNATURE_CITY}
 
 
 def coordination(request):

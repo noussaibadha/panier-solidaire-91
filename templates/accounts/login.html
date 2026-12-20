@@ -2,7 +2,7 @@
 {% block title %}Connexion{% endblock %}
 {% block heading %}Le Panier Solidaire 91{% endblock %}
 {% block content %}
-<p>Dons alimentaires entre commerces et associations de l'Essonne.</p>
+<p>Dons alimentaires entre commerces et associations de {{ territory }}.</p>
 <form method="post" novalidate>
   {% csrf_token %}
   {% include "includes/form_errors.html" %}

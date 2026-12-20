@@ -18,13 +18,13 @@
       <article class="certificate">
         <p><strong>Panier Solidaire 91</strong></p>
         <h3>Attestation de don</h3>
-        <p>La coordination du Panier Solidaire 91 atteste que <strong>{{ preview.merchant.name }} ({{ preview.merchant.commune }})</strong> a effectué des dons alimentaires au bénéfice d'associations d'aide alimentaire de l'Essonne, du <strong>{{ preview.period_start|date:"j F Y" }}</strong> au <strong>{{ preview.period_end|date:"j F Y" }}</strong>.</p>
+        <p>La coordination du Panier Solidaire 91 atteste que <strong>{{ preview.merchant.name }} ({{ preview.merchant.commune }})</strong> a effectué des dons alimentaires au bénéfice d'associations d'aide alimentaire de {{ territory }}, du <strong>{{ preview.period_start|date:"j F Y" }}</strong> au <strong>{{ preview.period_end|date:"j F Y" }}</strong>.</p>
         <div class="totals">
           <div>Lots collectés<strong>{{ preview.lot_count }}</strong></div>
           <div>Poids total<strong>{{ preview.total_weight_kg|floatformat:"1g" }} kg</strong></div>
           <div>Valeur des lots<strong>{{ preview.total_value|floatformat:"2g" }} €</strong></div>
         </div>
-        <p class="small">Fait à Évry-Courcouronnes, le {% now "j F Y" %}. La coordination du Panier Solidaire 91.</p>
+        <p class="small">Fait à {{ signature_city }}, le {% now "j F Y" %}. La coordination du Panier Solidaire 91.</p>
       </article>
       {% if preview.lots_without_handover %}<p class="notice warning">{{ preview.lots_without_handover }} lot{{ preview.lots_without_handover|pluralize }} sans remise confirmée : la valeur retenue est la valeur déclarée.</p>{% endif %}
       <form method="post" action="{% url 'certificates:issue' %}" class="mt">

@@ -1,5 +1,6 @@
 """Fichiers de la PWA servis à la racine du site (manifeste, service worker, page hors ligne)."""
 
+from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
@@ -11,7 +12,7 @@ def manifest(request):
     data = {
         "name": "Le Panier Solidaire 91",
         "short_name": "Panier 91",
-        "description": "Dons alimentaires entre commerces et associations de l'Essonne",
+        "description": f"Dons alimentaires entre commerces et associations de {settings.NETWORK_TERRITORY}",
         "lang": "fr",
         "start_url": "/",
         "scope": "/",

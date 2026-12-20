@@ -69,6 +69,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.csp",
                 "apps.accounts.context_processors.coordination",
+                "apps.accounts.context_processors.network",
             ],
         },
     },
@@ -98,6 +99,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
+# Territoire du réseau : aucun nom de département n'est écrit dans le code (partie 1.3 du dossier).
+# Un autre réseau ne change que ces deux valeurs, ou les variables d'environnement.
+NETWORK_TERRITORY = os.environ.get("PANIER_TERRITORY", "l'Essonne")
+NETWORK_SIGNATURE_CITY = os.environ.get("PANIER_SIGNATURE_CITY", "Évry-Courcouronnes")
+
 LANGUAGE_CODE = "fr-fr"
 TIME_ZONE = "Europe/Paris"
 USE_I18N = True
@@ -121,8 +127,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Sécurité (OWASP Top 10, partie 3.3 du dossier)
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+# Cookies réservés à HTTPS en production. DJANGO_SECURE_COOKIES=0 seulement pour un test local en HTTP.
+SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", not DEBUG)
+CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", not DEBUG)
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", not DEBUG)
 SECURE_HSTS_SECONDS = 0 if DEBUG else 60 * 60 * 24 * 30
