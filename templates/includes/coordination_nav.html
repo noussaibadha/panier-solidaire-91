@@ -1,1 +1,4 @@
+<a href="{% url 'summaries:dashboard' %}" {% if nav == "dashboard" %}aria-current="page"{% endif %}>Tableau de bord</a>
 <a href="{% url 'accounts:registrations' %}" {% if nav == "registrations" %}aria-current="page"{% endif %}>Inscriptions {% if pending_count %}<span class="counter">{{ pending_count }}<span class="visually-hidden"> en attente</span></span>{% endif %}</a>
+<a href="{% url 'lots:all' %}" {% if nav == "lots" %}aria-current="page"{% endif %}>Suivi des lots</a>
+<a href="{% url 'certificates:form' %}" {% if nav == "certificates" %}aria-current="page"{% endif %}>Attestations</a>

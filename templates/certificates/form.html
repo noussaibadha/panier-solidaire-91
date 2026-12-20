@@ -1,0 +1,50 @@
+{% extends "layouts/desktop.html" %}
+{% block title %}Génération d'une attestation de don{% endblock %}
+{% block heading %}Génération d'une attestation de don{% endblock %}
+{% block content %}
+<div class="two-cols">
+  <section aria-labelledby="params">
+    <h2 id="params">Paramètres de l'attestation</h2>
+    <form method="get" novalidate>
+      {% include "includes/form_errors.html" %}
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <button class="btn block" type="submit">Générer l'aperçu</button>
+    </form>
+  </section>
+  <section aria-labelledby="apercu">
+    <h2 id="apercu">Aperçu</h2>
+    {% if preview %}
+      {% if preview.lines %}
+      <article class="certificate">
+        <p><strong>Panier Solidaire 91</strong></p>
+        <h3>Attestation de don</h3>
+        <p>La coordination du Panier Solidaire 91 atteste que <strong>{{ preview.merchant.name }} ({{ preview.merchant.commune }})</strong> a effectué des dons alimentaires au bénéfice d'associations d'aide alimentaire de l'Essonne, du <strong>{{ preview.period_start|date:"j F Y" }}</strong> au <strong>{{ preview.period_end|date:"j F Y" }}</strong>.</p>
+        <div class="totals">
+          <div>Lots collectés<strong>{{ preview.lot_count }}</strong></div>
+          <div>Poids total<strong>{{ preview.total_weight_kg|floatformat:"1g" }} kg</strong></div>
+          <div>Valeur des lots<strong>{{ preview.total_value|floatformat:"2g" }} €</strong></div>
+        </div>
+        <p class="small">Fait à Évry-Courcouronnes, le {% now "j F Y" %}. La coordination du Panier Solidaire 91.</p>
+      </article>
+      {% if preview.lots_without_handover %}<p class="notice warning">{{ preview.lots_without_handover }} lot{{ preview.lots_without_handover|pluralize }} sans remise confirmée : la valeur retenue est la valeur déclarée.</p>{% endif %}
+      <form method="post" action="{% url 'certificates:issue' %}" class="mt">
+        {% csrf_token %}
+        <input type="hidden" name="merchant" value="{{ preview.merchant.pk }}">
+        <input type="hidden" name="period_start" value="{{ preview.period_start|date:'Y-m-d' }}">
+        <input type="hidden" name="period_end" value="{{ preview.period_end|date:'Y-m-d' }}">
+        <button class="btn secondary" type="submit">Télécharger en PDF</button>
+      </form>
+      <p class="small">Le téléchargement émet l'attestation : ses chiffres sont alors figés.</p>
+      {% else %}
+      <div class="notice"><p>Aucun lot collecté pour ce commerce sur cette période. Aucune attestation ne peut être générée.</p></div>
+      {% endif %}
+    {% else %}<p>Choisissez un commerce et une période pour afficher l'aperçu.</p>{% endif %}
+  </section>
+</div>
+<h2>Dernières attestations émises</h2>
+{% if issued %}
+<table><caption class="visually-hidden">Dernières attestations émises</caption>
+<thead><tr><th scope="col">Commerce</th><th scope="col">Période</th><th scope="col">Lots</th><th scope="col">Valeur</th><th scope="col">Émise le</th><th scope="col">PDF</th></tr></thead>
+<tbody>{% for c in issued %}<tr><td>{{ c.merchant.name }}</td><td>{{ c.period_start|date:"d/m/Y" }} au {{ c.period_end|date:"d/m/Y" }}</td><td>{{ c.lot_count }}</td><td>{{ c.total_value|floatformat:"2g" }} €</td><td>{{ c.issued_at|date:"d/m/Y H\hi" }}</td><td><a href="{% url 'certificates:pdf' c.pk %}">Télécharger<span class="visually-hidden"> l'attestation de {{ c.merchant.name }}</span></a></td></tr>{% endfor %}</tbody></table>
+{% else %}<p>Aucune attestation émise pour l'instant.</p>{% endif %}
+{% endblock %}

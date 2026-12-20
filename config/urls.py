@@ -7,5 +7,7 @@ urlpatterns = [
     path("", account_views.home, name="home"),
     path("", include("apps.accounts.urls")),
     path("", include("apps.lots.urls")),
+    path("", include("apps.summaries.urls")),
+    path("", include("apps.certificates.urls")),
     path("admin/", admin.site.urls),
 ]
