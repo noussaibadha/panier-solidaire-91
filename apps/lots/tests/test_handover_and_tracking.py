@@ -86,3 +86,16 @@ class AllLotsTests(TestCase):
     def test_association_cannot_open(self):
         self.client.force_login(make_association().user)
         self.assertEqual(self.client.get(reverse("lots:all")).status_code, 403)
+
+
+class HandoverReminderTests(TestCase):
+    """Écran 11 : rappel tant que la remise n'est pas confirmée."""
+
+    def test_reminder_shown_until_handover(self):
+        merchant = make_merchant()
+        self.client.force_login(merchant.user)
+        lot = collected_lot(merchant)
+        url = reverse("lots:merchant_detail", args=[lot.pk])
+        self.assertContains(self.client.get(url), "La remise n'est pas encore confirmée")
+        self.client.post(reverse("lots:handover", args=[lot.pk]), {"actual_weight_kg": "6", "confirmed_value": "19"})
+        self.assertNotContains(self.client.get(url), "La remise n'est pas encore confirmée")

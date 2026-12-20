@@ -21,6 +21,7 @@
   <dt>Valeur confirmée</dt><dd>{{ lot.handover.confirmed_value|floatformat:"-2" }} €</dd>
   <dt>Remise confirmée le</dt><dd>{{ lot.handover.confirmed_at|date:"d/m/Y à H\hi" }}</dd>{% endif %}
 </dl>
-{% if lot.status == "collected" and not lot.handover %}<a class="btn block" href="{% url 'lots:handover' lot.pk %}">Confirmer la remise</a>{% endif %}
+{% if lot.status == "collected" and not lot.handover %}<div class="notice"><p>La remise n'est pas encore confirmée : confirmez le poids réel et la valeur pour l'attestation de don.</p></div>
+<a class="btn block" href="{% url 'lots:handover' lot.pk %}">Confirmer la remise</a>{% endif %}
 
 {% endblock %}

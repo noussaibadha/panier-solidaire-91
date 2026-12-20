@@ -6,7 +6,7 @@
 <p><strong>Étape {{ step }} sur 3</strong> : {{ step_title }}</p>
 <div class="progress" aria-hidden="true"><span class="{% if step == 1 %}w-33{% elif step == 2 %}w-66{% else %}w-100{% endif %}"></span></div>
 {% if last_lot %}
-<div class="notice"><p>Identique à votre dernier lot ? {{ last_lot.get_nature_display }}, {{ last_lot.estimated_weight_kg|floatformat:"-1" }} kg.</p>
+<div class="notice"><p><strong>Dernier lot déclaré</strong> : {{ last_lot.get_nature_display }}, {{ last_lot.estimated_weight_kg|floatformat:"-1" }} kg.</p>
 <a class="btn" href="{% url 'lots:redeclare' %}">Redéclarer</a></div>
 {% endif %}
 {% if step == 2 and cold_selected %}<div class="notice warning" role="note"><p>Lot à garder au froid : il ne sera visible que des associations équipées d'un véhicule frigorifique.</p></div>{% endif %}

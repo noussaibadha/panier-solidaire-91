@@ -11,5 +11,6 @@
   <dt>E-mail</dt><dd>{{ user.email }}</dd>
   {% if user.is_association %}<dt>Véhicule frigorifique</dt><dd>{{ organisation.has_refrigerated_vehicle|yesno:"Oui,Non" }}</dd>{% endif %}
 </dl>
+<p class="small">Une information à modifier ? Contactez la Coordination.</p>
 <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary block" type="submit">Se déconnecter</button></form>
 {% endblock %}

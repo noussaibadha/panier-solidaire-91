@@ -44,7 +44,9 @@ class Command(BaseCommand):
         if not settings.DEBUG and not options["force"]:
             raise CommandError("Données de démonstration : utilisez --force hors du mode DEBUG.")
 
-        _user("coordination@demo.fr", Profile.COORDINATION, first_name="Hélène", last_name="Vasseur")
+        _user(
+            "coordination@demo.fr", Profile.COORDINATION, first_name="Hélène", last_name="Vasseur"
+        )  # coordinatrice du sujet
 
         ferrier = Merchant.objects.get_or_create(
             user=_user("ferrier@demo.fr", Profile.MERCHANT),
