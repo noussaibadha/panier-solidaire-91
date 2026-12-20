@@ -1,0 +1,40 @@
+# Intégration continue (arbitrage D-07) : lint, formatage, migrations et tests sur PostgreSQL.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: panier
+          POSTGRES_PASSWORD: panier
+          POSTGRES_DB: panier
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_DEBUG: "1"
+      DATABASE_URL: postgres://panier:panier@localhost:5432/panier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Formatage
+        run: ruff format --check .
+      - name: Migrations à jour
+        run: python manage.py makemigrations --check --dry-run
+      - name: Contrôles de déploiement
+        run: DJANGO_DEBUG=0 DJANGO_SECRET_KEY=ci-only-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ python manage.py check --deploy --fail-level WARNING
+      - name: Tests
+        run: python manage.py test apps --verbosity 2
