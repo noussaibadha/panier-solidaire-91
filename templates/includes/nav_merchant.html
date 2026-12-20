@@ -1,1 +1,2 @@
-
+<a href="{% url 'lots:my_lots' %}" {% if nav == "my_lots" %}aria-current="page"{% endif %}>Mes lots</a>
+<a href="{% url 'lots:declare' 1 %}" {% if nav == "declare" %}aria-current="page"{% endif %}>Déclarer</a>

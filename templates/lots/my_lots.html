@@ -1,0 +1,14 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Mes lots{% endblock %}
+{% block heading %}Mes lots{% endblock %}
+{% block content %}
+<div class="btn-row"><a class="btn" href="{% url 'lots:declare' 1 %}">Déclarer un lot</a>{% if last_lot %}<a class="btn secondary" href="{% url 'lots:redeclare' %}">Redéclarer</a>{% endif %}</div>
+<nav class="filters" aria-label="Filtrer par statut">{% for value, label in filters %}<a href="?statut={{ value }}" {% if value == current %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<p class="small" role="status">Filtre actif : {{ current_label }}. {{ lots|length }} lot{{ lots|length|pluralize }}.</p>
+{% if lots %}
+<ul class="messages">{% for lot in lots %}{% include "lots/_lot_card_merchant.html" %}{% endfor %}</ul>
+{% elif current %}<p>Aucun lot avec ce statut.</p>
+{% else %}
+<div class="notice"><p>Vous n'avez encore déclaré aucun lot.</p><a class="btn" href="{% url 'lots:declare' 1 %}">Déclarer un lot</a></div>
+{% endif %}
+{% endblock %}

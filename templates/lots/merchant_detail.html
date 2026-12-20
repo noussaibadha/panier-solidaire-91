@@ -1,0 +1,18 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Lot : {{ lot.get_nature_display }}{% endblock %}
+{% block back %}<a class="back" href="{{ back }}" aria-label="Retour à mes lots">&larr;</a>{% endblock %}
+{% block heading %}{{ lot.get_nature_display }}{% endblock %}
+{% block content %}
+<p>{% include "includes/status.html" with status=lot.status label=lot.get_status_display %}</p>
+<dl class="details">
+  <dt>Poids estimé</dt><dd>{{ lot.estimated_weight_kg|floatformat:"-1" }} kg</dd>
+  <dt>Quantité</dt><dd>{{ lot.quantity }}</dd>
+  <dt>Valeur déclarée</dt><dd>{{ lot.declared_value|floatformat:"-2" }} €</dd>
+  <dt>{{ lot.date_limit_label }}</dt><dd>{{ lot.date_limit|date:"d/m/Y" }}</dd>
+  <dt>Conservation</dt><dd>{{ lot.get_storage_display }}</dd>
+  <dt>Créneau de retrait</dt><dd>{{ lot.pickup_slot_start|date:"d/m/Y" }}, {{ lot.pickup_slot_start|time:"G\hi" }} à {{ lot.pickup_slot_end|time:"G\hi" }}</dd>
+  {% if lot.description %}<dt>Contenu</dt><dd>{{ lot.description }}</dd>{% endif %}
+  {% block reservation_details %}{% endblock %}
+</dl>
+{% block actions %}{% endblock %}
+{% endblock %}

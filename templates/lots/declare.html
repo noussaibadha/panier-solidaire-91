@@ -1,0 +1,21 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Déclarer un lot, étape {{ step }} sur 3{% endblock %}
+{% block back %}{% if step > 1 %}<a class="back" href="{% url 'lots:declare' step|add:'-1' %}" aria-label="Revenir à l'étape précédente">&larr;</a>{% else %}<a class="back" href="{% url 'lots:declare_cancel' %}" aria-label="Abandonner la déclaration">&larr;</a>{% endif %}{% endblock %}
+{% block heading %}Déclarer un lot{% endblock %}
+{% block content %}
+<p><strong>Étape {{ step }} sur 3</strong> : {{ step_title }}</p>
+<div class="progress" aria-hidden="true"><span class="{% if step == 1 %}w-33{% elif step == 2 %}w-66{% else %}w-100{% endif %}"></span></div>
+{% if last_lot %}
+<div class="notice"><p>Identique à votre dernier lot ? {{ last_lot.get_nature_display }}, {{ last_lot.estimated_weight_kg|floatformat:"-1" }} kg.</p>
+<a class="btn" href="{% url 'lots:redeclare' %}">Redéclarer</a></div>
+{% endif %}
+{% if step == 2 and cold_selected %}<div class="notice warning" role="note"><p>Lot à garder au froid : il ne sera visible que des associations équipées d'un véhicule frigorifique.</p></div>{% endif %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/form_errors.html" %}
+  {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+  {% if step == 1 %}<p class="small">Si la conservation est Frais ou Surgelé, le lot ne sera proposé qu'aux associations équipées d'un véhicule frigorifique.</p>{% endif %}
+  {% if step == 3 %}<p class="small">Lieu de retrait : {{ request.user.merchant.address }}, {{ request.user.merchant.commune }}.</p>{% endif %}
+  <button class="btn block" type="submit">{% if step == 3 %}Déclarer le lot{% else %}Continuer{% endif %}</button>
+</form>
+{% endblock %}

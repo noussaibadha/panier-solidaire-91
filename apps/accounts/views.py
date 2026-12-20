@@ -32,7 +32,9 @@ def home(request):
         return redirect("accounts:status")
     if user.is_coordination:
         return redirect("accounts:registrations")
-    # Les écrans d'accueil du Commerce et de l'Association arrivent en IT-2 et IT-3.
+    if user.is_merchant:
+        return redirect("lots:my_lots")
+    # L'écran d'accueil de l'Association arrive en IT-3.
     return render(request, "accounts/home_placeholder.html")
 
 

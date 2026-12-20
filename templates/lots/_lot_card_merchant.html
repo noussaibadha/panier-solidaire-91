@@ -1,0 +1,8 @@
+<li class="card">
+  <a class="card-link" href="{% url 'lots:merchant_detail' lot.pk %}">
+    <div class="card-head"><p class="card-title">{{ lot.get_nature_display }}</p>{% include "includes/status.html" with status=lot.status label=lot.get_status_display %}</div>
+    <p class="meta"><span>{{ lot.estimated_weight_kg|floatformat:"-1" }} kg</span><span>{{ lot.declared_value|floatformat:"-2" }} €</span><span>{{ lot.date_limit_label }} {{ lot.date_limit|date:"d/m" }}</span><span>{{ lot.get_storage_display }}</span></p>
+    <p class="meta">Créneau de retrait : {{ lot.pickup_slot_start|date:"d/m" }}, {{ lot.pickup_slot_start|time:"G\hi" }} à {{ lot.pickup_slot_end|time:"G\hi" }}</p>
+    {% if lot.status == "reserved" and lot.active_reservation %}<p class="highlight">Réservé par {{ lot.active_reservation.association.name }}, collecte prévue sur le créneau.</p>{% endif %}
+  </a>
+</li>
