@@ -152,3 +152,4 @@ import sys  # noqa: E402
 if "test" in sys.argv:
     PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
     LOGGING["root"]["level"] = "CRITICAL"
+    LOGGING["loggers"] = {"django.request": {"level": "CRITICAL"}}
