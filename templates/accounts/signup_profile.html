@@ -1,0 +1,13 @@
+{% extends "accounts/_auth_layout.html" %}
+{% block title %}Inscription{% endblock %}
+{% block back %}<a class="back" href="{% url 'accounts:login' %}" aria-label="Retour à la connexion">&larr;</a>{% endblock %}
+{% block heading %}Inscription{% endblock %}
+{% block content %}
+<p>Étape 1 sur 2</p>
+<div class="progress" aria-hidden="true"><span class="w-50"></span></div>
+<h2>Quel est votre profil ?</h2>
+<div class="profile-choice">
+  <a href="{% url 'accounts:signup_form' 'merchant' %}"><strong>Je suis un commerce</strong>Boulangerie, supermarché, traiteur, primeur</a>
+  <a href="{% url 'accounts:signup_form' 'association' %}"><strong>Je suis une association</strong>Aide alimentaire, distribution</a>
+</div>
+{% endblock %}

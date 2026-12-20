@@ -1,0 +1,11 @@
+{% extends "accounts/_auth_layout.html" %}
+{% block title %}Statut de l'inscription{% endblock %}
+{% block heading %}{% if registration.status == "rejected" %}Inscription refusée{% else %}Compte en attente de validation{% endif %}{% endblock %}
+{% block content %}
+{% if registration.status == "rejected" %}
+<div class="notice error"><p>Votre inscription a été refusée. Motif : {{ registration.get_rejection_reason_display }}. Contactez la Coordination.</p></div>
+{% else %}
+<div class="notice"><p>Votre inscription est en cours de validation par la Coordination. Revenez vous connecter plus tard : le résultat s'affichera ici.</p></div>
+{% endif %}
+<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary block" type="submit">Retour à la connexion</button></form>
+{% endblock %}

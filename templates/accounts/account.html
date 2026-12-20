@@ -1,0 +1,15 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Mon compte{% endblock %}
+{% block heading %}Mon compte{% endblock %}
+{% block content %}
+<dl class="details">
+  <dt>Profil</dt><dd>{{ user.get_profile_display }}</dd>
+  {% if organisation %}<dt>Nom</dt><dd>{{ organisation.name }}</dd>
+  {% if organisation.address %}<dt>Adresse</dt><dd>{{ organisation.address }}</dd>{% endif %}
+  <dt>Commune</dt><dd>{{ organisation.commune }}</dd>
+  <dt>Contact</dt><dd>{{ organisation.contact_name }}</dd>{% endif %}
+  <dt>E-mail</dt><dd>{{ user.email }}</dd>
+  {% if user.is_association %}<dt>Véhicule frigorifique</dt><dd>{{ organisation.has_refrigerated_vehicle|yesno:"Oui,Non" }}</dd>{% endif %}
+</dl>
+<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary block" type="submit">Se déconnecter</button></form>
+{% endblock %}

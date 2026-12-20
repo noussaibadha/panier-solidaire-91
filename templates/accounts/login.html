@@ -1,0 +1,16 @@
+{% extends "accounts/_auth_layout.html" %}
+{% block title %}Connexion{% endblock %}
+{% block heading %}Le Panier Solidaire 91{% endblock %}
+{% block content %}
+<p>Dons alimentaires entre commerces et associations de l'Essonne.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/form_errors.html" %}
+  {% include "includes/field.html" with field=form.username %}
+  {% include "includes/field.html" with field=form.password %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn block" type="submit">Se connecter</button>
+</form>
+<p class="mt">Pas encore de compte ? <a href="{% url 'accounts:signup' %}">Créer mon compte</a></p>
+<p class="small">Commerce, Association ou Coordination : un seul compte, un seul accès.</p>
+{% endblock %}

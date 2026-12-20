@@ -1,0 +1,15 @@
+{% extends "layouts/desktop.html" %}
+{% block title %}Validation des inscriptions{% endblock %}
+{% block heading %}Validation des inscriptions{% endblock %}
+{% block content %}
+{% include "accounts/_pending_table.html" with items=pending_merchants caption="Commerces en attente" %}
+{% include "accounts/_pending_table.html" with items=pending_associations caption="Associations en attente" %}
+<h2>Dernières inscriptions traitées</h2>
+{% if processed %}
+<table>
+  <caption class="visually-hidden">Dernières inscriptions traitées</caption>
+  <thead><tr><th scope="col">Nom</th><th scope="col">Profil</th><th scope="col">Statut</th><th scope="col">Motif</th><th scope="col">Décision</th></tr></thead>
+  <tbody>{% for r in processed %}<tr><td>{{ r.organisation_name }}</td><td>{{ r.user.get_profile_display }}</td><td>{{ r.get_status_display }}</td><td>{{ r.get_rejection_reason_display|default:"" }}</td><td>{{ r.decided_at|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</tbody>
+</table>
+{% else %}<p>Aucune inscription traitée pour l'instant.</p>{% endif %}
+{% endblock %}
