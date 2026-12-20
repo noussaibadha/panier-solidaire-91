@@ -144,13 +144,13 @@ def my_lots(request):
 
 
 def _with_active_reservation(lots):
-    """Ajoute la réservation active quand le module des réservations est présent (IT-3)."""
-    return lots
+    """Précharge la réservation active : le commerce voit quelle association a réservé (F-05, critère 3)."""
+    return lots.with_active_reservation()
 
 
 @profile_required(Profile.MERCHANT)
 def merchant_lot_detail(request, pk):
     """Détail d'un lot du commerce (écran 11). Un autre commerce reçoit un 404."""
     Lot.objects.expire_past_slots()
-    lot = get_object_or_404(Lot, pk=pk, merchant=request.user.merchant)
+    lot = get_object_or_404(Lot.objects.with_active_reservation(), pk=pk, merchant=request.user.merchant)
     return render(request, "lots/merchant_detail.html", {"lot": lot, "back": reverse("lots:my_lots"), "nav": "my_lots"})

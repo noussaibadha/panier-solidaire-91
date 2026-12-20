@@ -1,1 +1,2 @@
-
+<a href="{% url 'lots:available' %}" {% if nav == "available" %}aria-current="page"{% endif %}>Disponibles</a>
+<a href="{% url 'lots:my_reservations' %}" {% if nav == "reservations" %}aria-current="page"{% endif %}>Mes réservations</a>

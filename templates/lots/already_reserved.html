@@ -1,0 +1,8 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Lot déjà réservé{% endblock %}
+{% block back %}<a class="back" href="{% url 'lots:available' %}" aria-label="Retour aux lots disponibles">&larr;</a>{% endblock %}
+{% block heading %}Lot déjà réservé{% endblock %}
+{% block content %}
+<div class="notice error" role="alert"><p><strong>Ce lot vient d'être réservé par une autre association.</strong></p><p>Quelqu'un a été plus rapide. Consultez d'autres lots disponibles près de chez vous.</p></div>
+<a class="btn block" href="{% url 'lots:available' %}">Voir d'autres lots disponibles</a>
+{% endblock %}

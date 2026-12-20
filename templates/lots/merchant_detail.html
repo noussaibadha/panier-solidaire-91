@@ -12,7 +12,11 @@
   <dt>Conservation</dt><dd>{{ lot.get_storage_display }}</dd>
   <dt>Créneau de retrait</dt><dd>{{ lot.pickup_slot_start|date:"d/m/Y" }}, {{ lot.pickup_slot_start|time:"G\hi" }} à {{ lot.pickup_slot_end|time:"G\hi" }}</dd>
   {% if lot.description %}<dt>Contenu</dt><dd>{{ lot.description }}</dd>{% endif %}
-  {% block reservation_details %}{% endblock %}
+  {% with r=lot.active_reservation %}{% if r %}
+  <dt>Association</dt><dd>{{ r.association.name }}</dd>
+  <dt>Réservé le</dt><dd>{{ r.reserved_at|date:"d/m/Y à H\hi" }}</dd>
+  {% if r.collected_at %}<dt>Collecté le</dt><dd>{{ r.collected_at|date:"d/m/Y à H\hi" }}</dd>{% endif %}
+  {% endif %}{% endwith %}
 </dl>
-{% block actions %}{% endblock %}
+
 {% endblock %}

@@ -34,8 +34,7 @@ def home(request):
         return redirect("accounts:registrations")
     if user.is_merchant:
         return redirect("lots:my_lots")
-    # L'écran d'accueil de l'Association arrive en IT-3.
-    return render(request, "accounts/home_placeholder.html")
+    return redirect("lots:available")
 
 
 @login_required

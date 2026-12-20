@@ -1,0 +1,13 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Lots disponibles{% endblock %}
+{% block heading %}Lots disponibles{% endblock %}
+{% block content %}
+<nav class="filters" aria-label="Trier par">{% for key, label in sorts %}<a href="?tri={{ key }}" {% if key == sort %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<p class="small" role="status">Tri actif : {{ sort_label }}. {{ lots|length }} lot{{ lots|length|pluralize }} disponible{{ lots|length|pluralize }}.</p>
+{% if hidden_count %}
+<div class="notice"><p>{{ hidden_count }} lot{{ hidden_count|pluralize }} frais ou surgelé{{ hidden_count|pluralize }} masqué{{ hidden_count|pluralize }} : votre association n'a pas de véhicule frigorifique.</p>
+<details><summary>Pourquoi ?</summary><p>Ces denrées doivent rester au froid pendant le transport. Si votre association s'équipe, demandez à la Coordination de mettre à jour votre compte.</p></details></div>
+{% endif %}
+{% if lots %}<ul class="messages">{% for lot in lots %}{% include "lots/_lot_card_association.html" %}{% endfor %}</ul>
+{% else %}<div class="notice"><p>Aucun lot disponible pour le moment. Actualisez la page un peu plus tard.</p></div>{% endif %}
+{% endblock %}
