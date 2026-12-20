@@ -9,7 +9,7 @@ seule association » vraie quel que soit le nombre de requêtes simultanées.
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
-from .models import COLD_STORAGES, Lot, LotStatus, Reservation
+from .models import COLD_STORAGES, Handover, Lot, LotStatus, Reservation
 
 
 class ReservationError(Exception):
@@ -98,3 +98,14 @@ def cancel_reservation(association, lot_id) -> Reservation:
         lot.status = LotStatus.DECLARED
         lot.save(update_fields=["status"])
         return reservation
+
+
+def confirm_handover(merchant, lot_id, actual_weight_kg, confirmed_value) -> Handover:
+    """F-11 : une seule Remise par lot, sur un lot Collecté du commerce, non modifiable ensuite."""
+    with transaction.atomic():
+        lot = Lot.objects.select_for_update().get(pk=lot_id, merchant=merchant)
+        if lot.status != LotStatus.COLLECTED:
+            raise ReservationError("La remise ne peut être confirmée que sur un lot Collecté.")
+        if Handover.objects.filter(lot=lot).exists():
+            raise ReservationError("La remise de ce lot a déjà été confirmée.")
+        return Handover.objects.create(lot=lot, actual_weight_kg=actual_weight_kg, confirmed_value=confirmed_value)

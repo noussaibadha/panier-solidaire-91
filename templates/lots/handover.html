@@ -1,0 +1,14 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Confirmer la remise{% endblock %}
+{% block back %}<a class="back" href="{% url 'lots:merchant_detail' lot.pk %}" aria-label="Retour au lot">&larr;</a>{% endblock %}
+{% block heading %}Confirmer la remise{% endblock %}
+{% block content %}
+<p>{{ lot.get_nature_display }}, collecté par {{ lot.active_reservation.association.name }}.</p>
+<div class="notice"><p>Cette confirmation remplace le bon de collecte papier et vaut signature. Elle ne pourra plus être modifiée.</p></div>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/form_errors.html" %}
+  {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+  <button class="btn block" type="submit">Confirmer la remise</button>
+</form>
+{% endblock %}

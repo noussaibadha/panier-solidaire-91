@@ -11,7 +11,8 @@ from django.urls import reverse
 from apps.accounts.models import Profile
 from apps.accounts.permissions import profile_required
 
-from .forms import STEPS
+from . import services
+from .forms import STEPS, HandoverForm
 from .models import Lot, LotStatus
 from .slots import slot_from_key
 
@@ -154,3 +155,25 @@ def merchant_lot_detail(request, pk):
     Lot.objects.expire_past_slots()
     lot = get_object_or_404(Lot.objects.with_active_reservation(), pk=pk, merchant=request.user.merchant)
     return render(request, "lots/merchant_detail.html", {"lot": lot, "back": reverse("lots:my_lots"), "nav": "my_lots"})
+
+
+@profile_required(Profile.MERCHANT)
+def confirm_handover(request, pk):
+    """F-11 Confirmer la remise (écran 12), préremplie avec les valeurs déclarées."""
+    lot = get_object_or_404(Lot, pk=pk, merchant=request.user.merchant)
+    if lot.status != LotStatus.COLLECTED or hasattr(lot, "handover"):
+        messages.error(request, "La remise ne peut être confirmée qu'une fois, sur un lot Collecté.")
+        return redirect("lots:merchant_detail", pk=pk)
+    form = HandoverForm(
+        request.POST or None,
+        initial={"actual_weight_kg": lot.estimated_weight_kg, "confirmed_value": lot.declared_value},
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.confirm_handover(request.user.merchant, pk, **form.cleaned_data)
+        except services.ReservationError as error:
+            messages.error(request, str(error))
+        else:
+            messages.success(request, "Remise confirmée. Ces valeurs serviront à votre attestation de don.")
+        return redirect("lots:merchant_detail", pk=pk)
+    return render(request, "lots/handover.html", {"lot": lot, "form": form, "nav": "my_lots"})
