@@ -130,3 +130,18 @@ class MyLotsTests(TestCase):
         self.client.get(reverse("lots:my_lots"))
         lot.refresh_from_db()
         self.assertEqual(lot.status, LotStatus.NOT_COLLECTED)
+
+
+class MyLotsPaginationTests(TestCase):
+    """Partie 1.3 : listes paginées pour la montée en charge."""
+
+    def test_my_lots_is_paginated(self):
+        merchant = make_merchant()
+        self.client.force_login(merchant.user)
+        for _ in range(25):
+            make_lot(merchant)
+        first = self.client.get(reverse("lots:my_lots"))
+        self.assertContains(first, "25 lots.")
+        self.assertContains(first, "Page 1 sur 2")
+        self.assertEqual(len(first.context["lots"]), 20)
+        self.assertEqual(len(self.client.get(reverse("lots:my_lots") + "?page=2").context["lots"]), 5)

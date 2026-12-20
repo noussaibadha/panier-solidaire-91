@@ -4,9 +4,10 @@
 {% block content %}
 <div class="btn-row"><a class="btn" href="{% url 'lots:declare' 1 %}">Déclarer un lot</a>{% if last_lot %}<a class="btn secondary" href="{% url 'lots:redeclare' %}">Redéclarer</a>{% endif %}</div>
 <nav class="filters" aria-label="Filtrer par statut">{% for value, label in filters %}<a href="?statut={{ value }}" {% if value == current %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
-<p class="small" role="status">Filtre actif : {{ current_label }}. {{ lots|length }} lot{{ lots|length|pluralize }}.</p>
-{% if lots %}
+<p class="small" role="status">Filtre actif : {{ current_label }}. {{ page.paginator.count }} lot{{ page.paginator.count|pluralize }}.</p>
+{% if page.paginator.count %}
 <ul class="messages">{% for lot in lots %}{% include "lots/_lot_card_merchant.html" %}{% endfor %}</ul>
+{% if page.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Pagination">{% if page.has_previous %}<a href="?statut={{ current }}&page={{ page.previous_page_number }}">Page précédente</a>{% endif %}<span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?statut={{ current }}&page={{ page.next_page_number }}">Page suivante</a>{% endif %}</nav>{% endif %}
 {% elif current %}<p>Aucun lot avec ce statut.</p>
 {% else %}
 <div class="notice"><p>Vous n'avez encore déclaré aucun lot.</p><a class="btn" href="{% url 'lots:declare' 1 %}">Déclarer un lot</a></div>

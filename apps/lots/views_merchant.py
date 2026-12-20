@@ -4,6 +4,7 @@ from datetime import date
 from decimal import Decimal
 
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -17,6 +18,7 @@ from .models import Lot, LotStatus
 from .slots import slot_from_key
 
 DRAFT_KEY = "lot_draft"
+PAGE_SIZE = 20
 STATUS_FILTERS = [("", "Tous")] + list(LotStatus.choices)
 
 
@@ -129,12 +131,13 @@ def my_lots(request):
         lots = lots.filter(status=current)
     else:
         current = ""
-    lots = _with_active_reservation(lots)
+    page = Paginator(_with_active_reservation(lots), PAGE_SIZE).get_page(request.GET.get("page"))
     return render(
         request,
         "lots/my_lots.html",
         {
-            "lots": lots,
+            "lots": page,
+            "page": page,
             "filters": STATUS_FILTERS,
             "current": current,
             "current_label": dict(STATUS_FILTERS)[current],
