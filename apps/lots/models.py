@@ -3,7 +3,7 @@
 from django.db import models
 from django.utils import timezone
 
-from apps.accounts.models import Merchant
+from apps.accounts.models import Association, Merchant
 
 
 class Nature(models.TextChoices):
@@ -43,6 +43,15 @@ class LotQuerySet(models.QuerySet):
             status__in=[LotStatus.DECLARED, LotStatus.RESERVED],
             pickup_slot_end__lte=now,
         ).update(status=LotStatus.NOT_COLLECTED)
+
+    def with_active_reservation(self):
+        return self.prefetch_related(
+            models.Prefetch(
+                "reservations",
+                queryset=Reservation.objects.filter(cancelled_at__isnull=True).select_related("association"),
+                to_attr="active_reservations",
+            )
+        )
 
 
 class Lot(models.Model):
@@ -108,3 +117,40 @@ class Lot(models.Model):
     @property
     def slot_is_over(self) -> bool:
         return self.pickup_slot_end <= timezone.now()
+
+    @property
+    def active_reservation(self):
+        """Réservation non annulée, ou None. Utilise le préchargement `with_active_reservation` s'il existe."""
+        if hasattr(self, "active_reservations"):
+            return self.active_reservations[0] if self.active_reservations else None
+        return self.reservations.filter(cancelled_at__isnull=True).select_related("association").first()
+
+
+class Reservation(models.Model):
+    """Réservation d'un lot par une association (F-07). Les réservations annulées restent en historique."""
+
+    lot = models.ForeignKey(Lot, on_delete=models.PROTECT, related_name="reservations")
+    association = models.ForeignKey(Association, on_delete=models.PROTECT, related_name="reservations")
+    reserved_at = models.DateTimeField(default=timezone.now)
+    collected_at = models.DateTimeField(null=True, blank=True)
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "reservations"
+        ordering = ["-reserved_at"]
+        verbose_name = "réservation"
+        constraints = [
+            # RG-01 : au plus une réservation active par lot, garanti par la base.
+            models.UniqueConstraint(
+                fields=["lot"],
+                condition=models.Q(cancelled_at__isnull=True),
+                name="reservation_one_active_per_lot",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(collected_at__isnull=True) | models.Q(cancelled_at__isnull=True),
+                name="reservation_not_both_collected_and_cancelled",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.lot} réservé par {self.association}"
