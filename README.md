@@ -145,4 +145,4 @@ Les règles métier sensibles sont dans `apps/lots/services.py` : les vues ne mo
 
 ## Usage de l'IA
 
-Ce code a été écrit avec l'aide d'un assistant d'IA (Claude). Les commits concernés portent la mention `Co-Authored-By`. L'usage est déclaré dans l'annexe du dossier, avec les prompts essentiels.
+Développé avec l'assistance de Claude ; les commits concernés portent la mention `Co-Authored-By`. Détail dans l'annexe du dossier.
