@@ -1,0 +1,1 @@
+<a href="{% url 'accounts:registrations' %}" {% if nav == "registrations" %}aria-current="page"{% endif %}>Inscriptions {% if pending_count %}<span class="counter">{{ pending_count }}<span class="visually-hidden"> en attente</span></span>{% endif %}</a>

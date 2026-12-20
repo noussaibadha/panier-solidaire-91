@@ -1,0 +1,7 @@
+{% if request.user.is_authenticated and request.user.is_approved %}
+<nav class="bottom-nav" aria-label="Navigation principale">
+  {% if request.user.is_merchant %}{% include "includes/nav_merchant.html" %}
+  {% elif request.user.is_association %}{% include "includes/nav_association.html" %}{% endif %}
+  <a href="{% url 'accounts:account' %}" {% if nav == "account" %}aria-current="page"{% endif %}>Mon compte</a>
+</nav>
+{% endif %}

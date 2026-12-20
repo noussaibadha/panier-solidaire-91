@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block layout %}
+<div class="desktop">
+  <nav class="sidebar" aria-label="Navigation de la Coordination">
+    <p class="brand">Panier Solidaire 91</p>
+    {% include "includes/coordination_nav.html" %}
+    <span class="spacer"></span>
+    <p class="who">Coordination : {{ request.user.get_full_name|default:request.user.email }}</p>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary block" type="submit">Se déconnecter</button></form>
+  </nav>
+  <main id="contenu" tabindex="-1">
+    <h1>{% block heading %}{% endblock %}</h1>
+    {% include "includes/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

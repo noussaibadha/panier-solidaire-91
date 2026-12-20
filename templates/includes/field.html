@@ -1,0 +1,15 @@
+{% with f=field %}
+<div class="field{% if f.errors %} has-error{% endif %}">
+  {% if f.field.widget.input_type == "radio" %}
+  <fieldset{% if f.errors %} aria-describedby="{{ f.auto_id }}_err"{% endif %}>
+    <legend>{{ f.label }}</legend>
+    <div class="choices">{% for radio in f %}<label for="{{ radio.id_for_label }}">{{ radio.tag }} {{ radio.choice_label }}</label>{% endfor %}</div>
+  </fieldset>
+  {% else %}
+  <label for="{{ f.id_for_label }}">{{ f.label }}{% if not f.field.required %} <span class="small">(facultatif)</span>{% endif %}</label>
+  {{ f }}
+  {% endif %}
+  {% if f.help_text %}<p class="help" id="{{ f.auto_id }}_help">{{ f.help_text }}</p>{% endif %}
+  {% for e in f.errors %}<p class="error" id="{{ f.auto_id }}_err">{{ e }}</p>{% endfor %}
+</div>
+{% endwith %}
