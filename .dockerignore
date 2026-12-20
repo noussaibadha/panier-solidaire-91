@@ -1,0 +1,7 @@
+.git
+.env
+db.sqlite3
+staticfiles
+__pycache__
+*.pyc
+.ruff_cache

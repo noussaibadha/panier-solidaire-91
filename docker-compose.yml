@@ -1,0 +1,23 @@
+# Lancement local complet (application + PostgreSQL) : docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: panier
+      POSTGRES_PASSWORD: panier
+      POSTGRES_DB: panier
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: .
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: dev-only
+      DATABASE_URL: postgres://panier:panier@db:5432/panier
+      DJANGO_SECURE_SSL_REDIRECT: "0"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+volumes:
+  pgdata:

@@ -153,3 +153,7 @@ if "test" in sys.argv:
     PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
     LOGGING["root"]["level"] = "CRITICAL"
     LOGGING["loggers"] = {"django.request": {"level": "CRITICAL"}}
+
+# HSTS sur les sous-domaines et préchargement : décision à prendre avec le nom de domaine définitif
+# (l'application est d'abord servie sur un sous-domaine de l'hébergeur, qui ne nous appartient pas).
+SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
