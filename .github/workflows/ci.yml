@@ -36,5 +36,7 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
       - name: Contrôles de déploiement
         run: DJANGO_DEBUG=0 DJANGO_SECRET_KEY=ci-only-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ python manage.py check --deploy --fail-level WARNING
-      - name: Tests
-        run: python manage.py test apps --verbosity 2
+      - name: Tests et couverture
+        run: |
+          coverage run manage.py test apps --verbosity 2
+          coverage report

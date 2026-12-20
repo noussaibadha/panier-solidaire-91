@@ -11,3 +11,11 @@ ignore = ["S101"]
 "*/tests/*" = ["S106"]
 "*/testing.py" = ["S105", "S311"]
 "config/settings.py" = ["S105"]
+
+[tool.coverage.run]
+source = ["apps"]
+# Le test de charge est un outil lancé à la main contre un serveur : il n'est pas du code de l'application.
+omit = ["*/migrations/*", "*/tests/*", "*/testing.py", "*/management/commands/test_de_charge.py"]
+
+[tool.coverage.report]
+fail_under = 90
