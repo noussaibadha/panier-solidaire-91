@@ -157,3 +157,31 @@ class LongDateTests(TestCase):
         certificate = issue_certificate(preview, issued_by=make_coordination())
         text = " ".join(page.extract_text() for page in PdfReader(BytesIO(render_certificate(certificate))).pages)
         self.assertIn("1er septembre 2026", text.replace("\xa0", " "))
+
+
+class LotCountWordingTests(TestCase):
+    """B-03 : le PDF accorde « lot » au singulier et au pluriel, sans « lot(s) »."""
+
+    def pdf_text(self, lots_without_handover):
+        from io import BytesIO
+
+        from pypdf import PdfReader
+
+        from apps.certificates.pdf import render_certificate
+        from apps.certificates.services import issue_certificate
+
+        merchant = make_merchant()
+        for _ in range(lots_without_handover):
+            collect(make_lot(merchant))
+        today = timezone.localdate()
+        certificate = issue_certificate(build_preview(merchant, today, today), issued_by=make_coordination())
+        pages = PdfReader(BytesIO(render_certificate(certificate))).pages
+        return " ".join(page.extract_text() for page in pages).replace("\n", " ")
+
+    def test_plural(self):
+        text = self.pdf_text(2)
+        self.assertIn("2 lots sans remise confirmée", text)
+        self.assertNotIn("lot(s)", text)
+
+    def test_singular(self):
+        self.assertIn("1 lot sans remise confirmée", self.pdf_text(1))

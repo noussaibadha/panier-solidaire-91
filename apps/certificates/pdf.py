@@ -26,6 +26,11 @@ def _num(value, decimals) -> str:
     return formats.number_format(Decimal(value), decimal_pos=decimals, use_l10n=True, force_grouping=True)
 
 
+def _lots(count: int) -> str:
+    """« 1 lot », « 2 lots » (B-03 : pas de « lot(s) » dans un document officiel)."""
+    return f"{count} lot" if count == 1 else f"{count} lots"
+
+
 def _date(value) -> str:
     return date_longue(value)
 
@@ -116,7 +121,7 @@ def render_certificate(certificate) -> bytes:
     if certificate.lots_without_handover:
         story.append(
             Paragraph(
-                f"{certificate.lots_without_handover} lot(s) sans remise confirmée : la valeur retenue "
+                f"{_lots(certificate.lots_without_handover)} sans remise confirmée : la valeur retenue "
                 "est la valeur déclarée par le commerce.",
                 small,
             )

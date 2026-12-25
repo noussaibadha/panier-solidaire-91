@@ -20,7 +20,7 @@ class CloseExpiredLotsTests(TestCase):
         future = make_lot(merchant)
         out = StringIO()
         call_command("close_expired_lots", stdout=out)
-        self.assertIn("2 lot(s)", out.getvalue())
+        self.assertIn("2 lots passés en Non collecté", out.getvalue())
         for lot, expected in [
             (declared, LotStatus.NOT_COLLECTED),
             (reserved, LotStatus.NOT_COLLECTED),

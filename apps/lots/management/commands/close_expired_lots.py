@@ -14,4 +14,5 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         count = Lot.objects.expire_past_slots()
-        self.stdout.write(f"{count} lot(s) passé(s) en Non collecté.")
+        noun = "lot passé" if count == 1 else "lots passés"
+        self.stdout.write(f"{count} {noun} en Non collecté.")
