@@ -1,0 +1,19 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erreur du serveur | Le Panier Solidaire 91</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  {# Page autonome : elle ne dépend ni de la base ni de l'utilisateur, qui peuvent être la cause de l'erreur. #}
+  <div class="mobile">
+    <header class="topbar"><h1>Erreur du serveur</h1></header>
+    <main id="contenu" class="content">
+      <div class="notice error"><p>Une erreur est survenue de notre côté. Votre action n'a peut-être pas été enregistrée : vérifiez-la, puis réessayez dans quelques minutes.</p></div>
+      <a class="btn block" href="/">Retour à l'accueil</a>
+    </main>
+  </div>
+</body>
+</html>
