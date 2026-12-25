@@ -2,6 +2,7 @@
 
 Calculé à la demande sur les lots Collecté : aucune saisie supplémentaire.
 Poids retenu : poids réel si la Remise est confirmée, sinon poids estimé.
+Les tonnes sont arrondies au centième (B-04) : un mois de 46 kg affiche 0,05 t et non 0,0 t.
 """
 
 from dataclasses import dataclass
@@ -25,7 +26,7 @@ class MonthLine:
 
     @property
     def tonnes(self) -> Decimal:
-        return (self.weight_kg / 1000).quantize(Decimal("0.1"))
+        return (self.weight_kg / 1000).quantize(Decimal("0.01"))
 
 
 @dataclass
@@ -42,7 +43,7 @@ class QuarterlySummary:
 
     @property
     def tonnes(self) -> Decimal:
-        return (self.avoided_waste_kg / 1000).quantize(Decimal("0.1"))
+        return (self.avoided_waste_kg / 1000).quantize(Decimal("0.01"))
 
     @property
     def max_month_kg(self) -> Decimal:

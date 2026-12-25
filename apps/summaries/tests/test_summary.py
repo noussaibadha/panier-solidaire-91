@@ -31,7 +31,7 @@ class QuarterlySummaryTests(TestCase):
         summary = quarterly_summary(2026, 3)
         self.assertEqual(summary.avoided_waste_kg, Decimal("458.0"))
         self.assertEqual(sum(m.weight_kg for m in summary.months), summary.avoided_waste_kg)
-        self.assertEqual(summary.tonnes, Decimal("0.5"))
+        self.assertEqual(summary.tonnes, Decimal("0.46"))
         self.assertEqual(summary.lot_count, 3)
 
     def test_real_weight_used_when_handover_exists(self):
@@ -51,6 +51,14 @@ class QuarterlySummaryTests(TestCase):
 
 
 class DashboardTests(TestCase):
+    def test_small_month_is_not_shown_as_zero_tonnes(self):
+        """B-04 : 46 kg collectés dans le mois s'affichent 0,05 t, pas 0,0 t."""
+        collect_on(make_lot(make_merchant(), estimated_weight_kg="46.0"), 2026, 12, 4)
+        self.client.force_login(make_coordination())
+        response = self.client.get(reverse("summaries:dashboard") + "?annee=2026&trimestre=4")
+        self.assertContains(response, "0,05 t")
+        self.assertNotContains(response, "0,0 t")
+
     def test_dashboard_has_table_alternative_and_counters(self):
         self.client.force_login(make_coordination())
         make_lot(make_merchant(), start_in_hours=0.5)

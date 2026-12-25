@@ -13,15 +13,15 @@
   <a class="btn secondary" href="?annee={{ following.0 }}&trimestre={{ following.1 }}">Trimestre suivant</a>
 </nav>
 <div class="kpis">
-  <div class="kpi">Tonnes collectées<span class="value">{{ summary.tonnes|floatformat:1 }} t</span></div>
+  <div class="kpi">Tonnes collectées<span class="value">{{ summary.tonnes|floatformat:2 }} t</span></div>
   <div class="kpi">Gaspillage évité<span class="value">{{ summary.avoided_waste_kg|floatformat:0|intcomma }} kg</span></div>
   <div class="kpi">Lots collectés<span class="value">{{ summary.lot_count }}</span></div>
 </div>
-<div class="bar-chart" aria-hidden="true">{% for m in summary.months %}<div class="row"><span>{{ m.label }}</span><progress max="{{ summary.max_month_kg }}" value="{{ m.weight_kg }}"></progress><span>{{ m.tonnes|floatformat:1 }} t</span></div>{% endfor %}</div>
+<div class="bar-chart" aria-hidden="true">{% for m in summary.months %}<div class="row"><span>{{ m.label }}</span><progress max="{{ summary.max_month_kg }}" value="{{ m.weight_kg }}"></progress><span>{{ m.tonnes|floatformat:2 }} t</span></div>{% endfor %}</div>
 <table>
   <caption>Tonnes collectées par mois, {{ summary.label }}</caption>
   <thead><tr><th scope="col">Mois</th><th scope="col">Lots collectés</th><th scope="col">Tonnes</th><th scope="col">Gaspillage évité (kg)</th></tr></thead>
-  <tbody>{% for m in summary.months %}<tr><td>{{ m.label }}</td><td>{{ m.lot_count }}</td><td>{{ m.tonnes|floatformat:1 }}</td><td>{{ m.weight_kg|floatformat:0|intcomma }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for m in summary.months %}<tr><td>{{ m.label }}</td><td>{{ m.lot_count }}</td><td>{{ m.tonnes|floatformat:2 }}</td><td>{{ m.weight_kg|floatformat:0|intcomma }}</td></tr>{% endfor %}</tbody>
 </table>
 <p class="small mt">Seuls les lots Collecté comptent. Poids retenu : poids réel si la remise est confirmée, sinon poids estimé.</p>
 {% endblock %}
