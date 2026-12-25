@@ -50,11 +50,19 @@ class StepSlotForm(forms.Form):
 
     pickup_slot = forms.ChoiceField(label="Créneau de retrait", widget=forms.RadioSelect)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, last_day=None, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["pickup_slot"].choices = [(key, label) for key, _s, _e, label in available_slots()]
+        self.fields["pickup_slot"].choices = [(key, label) for key, _s, _e, label in available_slots(last_day=last_day)]
         if not self.fields["pickup_slot"].choices:
-            self.fields["pickup_slot"].help_text = "Aucun créneau disponible aujourd'hui ni demain."
+            self.fields["pickup_slot"].help_text = (
+                "Aucun créneau disponible avant la DLC."
+                if last_day
+                else "Aucun créneau disponible aujourd'hui ni demain."
+            )
+        elif last_day:
+            self.fields[
+                "pickup_slot"
+            ].help_text = "Seuls les créneaux qui se terminent avant la fin de la DLC sont proposés."
 
 
 STEPS = [

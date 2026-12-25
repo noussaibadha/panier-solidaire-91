@@ -63,6 +63,24 @@ class DeclareLotTests(TestCase):
         self.fill_steps(date_type="best_before", date_limit=timezone.localdate() - timedelta(days=3))
         self.assertIsNotNone(Lot.objects.get().best_before_date)
 
+    def test_slot_after_use_by_date_is_not_offered(self):
+        """B-08 : une DLC du jour n'autorise pas un créneau de retrait le lendemain."""
+        self.step(1, {"nature": "dairy", "storage": "fresh", "quantity": 12, "estimated_weight_kg": "22"})
+        today = timezone.localdate().isoformat()
+        self.step(2, {"declared_value": "61", "date_type": "use_by", "date_limit": today})
+        self.assertNotContains(self.client.get(reverse("lots:declare", args=[3])), "Demain")
+        tomorrow = next(key for key, _s, _e, label in available_slots() if label.startswith("Demain"))
+        response = self.step(3, {"pickup_slot": tomorrow})
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Lot.objects.exists())
+
+    def test_best_before_date_does_not_limit_slots(self):
+        """B-08 : une DDM du jour garde les créneaux du lendemain (la denrée reste consommable, RG-04)."""
+        self.step(1, {"nature": "grocery", "storage": "ambient", "quantity": 5, "estimated_weight_kg": "3"})
+        today = timezone.localdate().isoformat()
+        self.step(2, {"declared_value": "10", "date_type": "best_before", "date_limit": today})
+        self.assertContains(self.client.get(reverse("lots:declare", args=[3])), "Demain")
+
     def test_cold_lot_shows_fridge_warning(self):
         self.step(1, {"nature": "dairy", "storage": "fresh", "quantity": 12, "estimated_weight_kg": "22"})
         self.assertContains(self.client.get(reverse("lots:declare", args=[2])), "véhicule frigorifique")

@@ -42,7 +42,8 @@ def declare_step(request, step):
         return redirect("lots:declare", step=2)
 
     number, title, form_class = STEPS[step - 1]
-    form = form_class(request.POST or None, initial=draft.get(f"step{step}"))
+    extra = {"last_day": _last_pickup_day(draft)} if step == 3 else {}
+    form = form_class(request.POST or None, initial=draft.get(f"step{step}"), **extra)
     if request.method == "POST" and form.is_valid():
         draft[f"step{step}"] = _serialise(form.cleaned_data)
         request.session[DRAFT_KEY] = draft
@@ -66,9 +67,17 @@ def declare_step(request, step):
     )
 
 
+def _last_pickup_day(draft):
+    """B-08 : avec une DLC, le retrait doit avoir lieu au plus tard le jour de la DLC."""
+    step2 = draft.get("step2") or {}
+    if step2.get("date_type") == "use_by" and step2.get("date_limit"):
+        return date.fromisoformat(step2["date_limit"])
+    return None
+
+
 def _create_lot(request, draft):
     step1, step2, step3 = draft["step1"], draft["step2"], draft["step3"]
-    slot = slot_from_key(step3["pickup_slot"])
+    slot = slot_from_key(step3["pickup_slot"], last_day=_last_pickup_day(draft))
     if slot is None:  # le créneau s'est terminé entre l'affichage et la validation
         messages.error(request, "Ce créneau de retrait n'est plus disponible. Choisissez-en un autre.")
         return redirect("lots:declare", step=3)
