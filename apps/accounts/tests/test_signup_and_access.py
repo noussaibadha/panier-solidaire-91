@@ -153,3 +153,13 @@ class RegistrationDecisionTests(TestCase):
         self.client.force_login(make_association().user)
         reg = self.merchant.user.registration
         self.assertEqual(self.client.post(reverse("accounts:registration_approve", args=[reg.pk])).status_code, 403)
+
+
+class LoginCaseTests(TestCase):
+    """B-07 : la connexion accepte l'adresse e-mail quelle que soit la casse saisie."""
+
+    def test_login_with_capital_letters(self):
+        user = make_merchant(email="ferrier@exemple.fr").user
+        response = self.client.post(reverse("accounts:login"), {"username": "Ferrier@Exemple.FR", "password": PASSWORD})
+        self.assertRedirects(response, reverse("home"), fetch_redirect_response=False)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)

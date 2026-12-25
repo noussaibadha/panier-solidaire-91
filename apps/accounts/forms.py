@@ -21,6 +21,11 @@ class LoginForm(AuthenticationForm):
         "inactive": "Ce compte est désactivé.",
     }
 
+    def clean_username(self):
+        # B-07 : les adresses sont enregistrées en minuscules à l'inscription ; la connexion fait de même,
+        # sinon « Ferrier@demo.fr » est refusé alors que le compte existe.
+        return self.cleaned_data["username"].lower()
+
 
 class _SignupBaseForm(forms.Form):
     """Champs communs à l'inscription d'un Commerce et d'une Association (F-01)."""
