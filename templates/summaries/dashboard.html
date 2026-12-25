@@ -10,7 +10,7 @@
 <h2>Bilan du trimestre : {{ summary.label }}</h2>
 <nav class="btn-row" aria-label="Changer de trimestre">
   <a class="btn secondary" href="?annee={{ previous.0 }}&trimestre={{ previous.1 }}">Trimestre précédent</a>
-  <a class="btn secondary" href="?annee={{ following.0 }}&trimestre={{ following.1 }}">Trimestre suivant</a>
+  {% if following %}<a class="btn secondary" href="?annee={{ following.0 }}&trimestre={{ following.1 }}">Trimestre suivant</a>{% endif %}
 </nav>
 <div class="kpis">
   <div class="kpi">Tonnes collectées<span class="value">{{ summary.tonnes|floatformat:2 }} t</span></div>

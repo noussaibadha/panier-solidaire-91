@@ -73,6 +73,21 @@ class DashboardTests(TestCase):
         year, quarter = quarter_of(timezone.localdate())
         self.assertContains(response, f"T{quarter} {year}")
 
+    def test_future_quarter_is_not_reachable(self):
+        """B-05 : pas de bilan pour un trimestre qui n'a pas commencé, pas de lien « Trimestre suivant »."""
+        self.client.force_login(make_coordination())
+        year, quarter = quarter_of(timezone.localdate())
+        future = (year + 1, 1) if quarter == 4 else (year, quarter + 1)
+        response = self.client.get(reverse("summaries:dashboard") + f"?annee={future[0]}&trimestre={future[1]}")
+        self.assertContains(response, f"Bilan du trimestre : T{quarter} {year}")
+        self.assertNotContains(response, "Trimestre suivant")
+
+    def test_past_quarter_has_next_link(self):
+        self.client.force_login(make_coordination())
+        self.assertContains(
+            self.client.get(reverse("summaries:dashboard") + "?annee=2026&trimestre=1"), "Trimestre suivant"
+        )
+
     def test_coordination_home_is_dashboard(self):
         self.client.force_login(make_coordination())
         self.assertRedirects(self.client.get(reverse("home")), reverse("summaries:dashboard"))
