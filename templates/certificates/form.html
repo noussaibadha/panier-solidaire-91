@@ -1,4 +1,5 @@
 {% extends "layouts/desktop.html" %}
+{% load dates_fr %}
 {% block title %}Génération d'une attestation de don{% endblock %}
 {% block heading %}Génération d'une attestation de don{% endblock %}
 {% block content %}
@@ -18,7 +19,7 @@
       <article class="certificate">
         <p><strong>Panier Solidaire 91</strong></p>
         <h3>Attestation de don</h3>
-        <p>La coordination du Panier Solidaire 91 atteste que <strong>{{ preview.merchant.name }} ({{ preview.merchant.commune }})</strong> a effectué des dons alimentaires au bénéfice d'associations d'aide alimentaire de {{ territory }}, du <strong>{{ preview.period_start|date:"j F Y" }}</strong> au <strong>{{ preview.period_end|date:"j F Y" }}</strong>.</p>
+        <p>La coordination du Panier Solidaire 91 atteste que <strong>{{ preview.merchant.name }} ({{ preview.merchant.commune }})</strong> a effectué des dons alimentaires au bénéfice d'associations d'aide alimentaire de {{ territory }}, du <strong>{{ preview.period_start|date_longue }}</strong> au <strong>{{ preview.period_end|date_longue }}</strong>.</p>
         <div class="totals">
           <div>Lots collectés<strong>{{ preview.lot_count }}</strong></div>
           <div>Poids total<strong>{{ preview.total_weight_kg|floatformat:"1g" }} kg</strong></div>

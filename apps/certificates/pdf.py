@@ -17,6 +17,8 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from .templatetags.dates_fr import date_longue
+
 GREEN = colors.HexColor("#1b5e35")
 
 
@@ -25,7 +27,7 @@ def _num(value, decimals) -> str:
 
 
 def _date(value) -> str:
-    return formats.date_format(value, "j F Y")
+    return date_longue(value)
 
 
 def render_certificate(certificate) -> bytes:

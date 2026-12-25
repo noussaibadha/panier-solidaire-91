@@ -129,3 +129,31 @@ class TerritoryTests(TestCase):
 
         with override_settings(NETWORK_TERRITORY="la Seine-et-Marne"):
             self.assertContains(self.client.get(reverse("accounts:login")), "associations de la Seine-et-Marne")
+
+
+class LongDateTests(TestCase):
+    """B-02 : le premier jour du mois s'écrit « 1er » dans l'aperçu et le PDF de l'attestation."""
+
+    def test_first_day_of_month(self):
+        from datetime import date
+
+        from apps.certificates.templatetags.dates_fr import date_longue
+
+        self.assertEqual(date_longue(date(2026, 9, 1)), "1er septembre 2026")
+        self.assertEqual(date_longue(date(2026, 9, 2)), "2 septembre 2026")
+
+    def test_pdf_writes_1er(self):
+        from datetime import date, datetime
+        from io import BytesIO
+
+        from pypdf import PdfReader
+
+        from apps.certificates.pdf import render_certificate
+        from apps.certificates.services import issue_certificate
+
+        merchant = make_merchant()
+        collect(make_lot(merchant), when=timezone.make_aware(datetime(2026, 10, 1, 12)))
+        preview = build_preview(merchant, date(2026, 9, 1), date(2026, 12, 20))
+        certificate = issue_certificate(preview, issued_by=make_coordination())
+        text = " ".join(page.extract_text() for page in PdfReader(BytesIO(render_certificate(certificate))).pages)
+        self.assertIn("1er septembre 2026", text.replace("\xa0", " "))
