@@ -123,7 +123,13 @@ def my_reservations(request):
         .order_by("collected_at", "-reserved_at")
     )
     to_collect = [r for r in reservations if r.lot.status == LotStatus.RESERVED]
-    history = [r for r in reservations if r.lot.status != LotStatus.RESERVED][:30]
+    # B-01 : l'historique se lit du plus récent au plus ancien, comme Mes lots et le suivi de la Coordination.
+    # Un lot Non collecté n'a pas de date de collecte : on le place à la fin de son créneau.
+    history = sorted(
+        (r for r in reservations if r.lot.status != LotStatus.RESERVED),
+        key=lambda r: r.collected_at or r.lot.pickup_slot_end,
+        reverse=True,
+    )[:30]
     return render(
         request,
         "lots/my_reservations.html",

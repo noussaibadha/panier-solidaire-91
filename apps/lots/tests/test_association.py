@@ -1,5 +1,8 @@
+from datetime import timedelta
+
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.accounts.testing import make_association, make_merchant
 from apps.lots.models import Lot, LotStatus, Reservation
@@ -164,3 +167,20 @@ class CollectAndCancelTests(TestCase):
     def test_empty_reservations(self):
         self.client.force_login(make_association().user)
         self.assertContains(self.client.get(reverse("lots:my_reservations")), "aucune réservation en cours")
+
+
+class ReservationHistoryOrderTests(TestCase):
+    """B-01 : l'historique de Mes réservations commence par le lot le plus récent."""
+
+    def test_history_is_most_recent_first(self):
+        merchant = make_merchant()
+        association = make_association()
+        now = timezone.now()
+        for days_ago in (90, 10, 40):
+            lot = make_lot(merchant, status=LotStatus.COLLECTED, start_in_hours=-24 * days_ago)
+            Reservation.objects.create(lot=lot, association=association, collected_at=now - timedelta(days=days_ago))
+        self.client.force_login(association.user)
+        history = self.client.get(reverse("lots:my_reservations")).context["history"]
+        collected = [r.collected_at for r in history]
+        self.assertEqual(collected, sorted(collected, reverse=True))
+        self.assertEqual(len(collected), 3)
