@@ -35,3 +35,5 @@ Les 105 lots du pic triplé, prévus sur une heure, ont été réservés en 33 s
 ## Tests automatisés et couverture
 
 `coverage run manage.py test apps` puis `coverage report` : 85 tests, couverture de 96 % du code de l'application (migrations, tests et outil de charge exclus). L'intégration continue échoue sous 90 %.
+
+Le 25 décembre 2026, après la correction des bogues B-01 à B-08 (chacun avec son test) : 99 tests, couverture de 96 %.

@@ -25,7 +25,7 @@ Trois profils utilisent la même application web installable (PWA) :
 Prérequis : Python 3.12 ou plus récent, et PostgreSQL 16 (ou Docker).
 
 ```bash
-git clone <url-du-depot> panier-solidaire-91
+git clone https://github.com/noussaibadha/panier-solidaire-91.git
 cd panier-solidaire-91
 python -m venv .venv
 source .venv/bin/activate            # Windows : .venv\Scripts\activate
@@ -77,7 +77,7 @@ Pour créer un compte Coordination réel (RG-13, pas d'inscription pour ce profi
 ## Tests
 
 ```bash
-python manage.py test apps           # 85 tests
+python manage.py test apps           # 99 tests
 coverage run manage.py test apps && coverage report   # 96 %
 ruff check . && ruff format --check .
 ```
@@ -140,7 +140,7 @@ Les règles métier sensibles sont dans `apps/lots/services.py` : les vues ne mo
 ## Conventions
 
 - Vocabulaire du glossaire, identique dans le dossier, l'interface et le code (Commerce = `merchant`, Lot = `lot`, Remise = `handover`, etc.).
-- Commits conventionnels `type(portée): message`, portées `auth`, `registration`, `lot`, `reservation`, `handover`, `certificate`, `summary`. Un correctif cite son identifiant de bogue : `fix(reservation): ... (B-03)`.
+- Commits conventionnels `type(portée): message`, portées `auth`, `registration`, `lot`, `reservation`, `handover`, `certificate`, `summary`. Un correctif cite son identifiant de bogue : `fix(reservation): ... (B-01)`.
 - Code Python formaté et vérifié par Ruff (PEP 8, règles de sécurité Bandit).
 
 ## Usage de l'IA
