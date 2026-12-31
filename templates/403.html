@@ -1,0 +1,8 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Accès refusé{% endblock %}
+{% block heading %}Accès refusé{% endblock %}
+{% block bottom_nav %}{% endblock %}
+{% block content %}
+<div class="notice error"><p>Cette page est réservée à un autre profil. Vous ne pouvez pas l'ouvrir avec votre compte.</p></div>
+<a class="btn block" href="{% url 'home' %}">Retour à l'accueil</a>
+{% endblock %}

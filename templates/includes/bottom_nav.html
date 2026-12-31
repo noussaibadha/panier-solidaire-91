@@ -1,0 +1,5 @@
+{% if request.user.is_authenticated and request.user.is_approved %}
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <a href="{% url 'accounts:account' %}" {% if nav == "account" %}aria-current="page"{% endif %}>Mon compte</a>
+</nav>
+{% endif %}

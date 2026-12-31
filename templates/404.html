@@ -1,0 +1,8 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Page introuvable{% endblock %}
+{% block heading %}Page introuvable{% endblock %}
+{% block bottom_nav %}{% endblock %}
+{% block content %}
+<div class="notice"><p>Cette page n'existe pas ou n'existe plus. Le lien est peut-être incomplet, ou le lot a été retiré.</p></div>
+<a class="btn block" href="{% url 'home' %}">Retour à l'accueil</a>
+{% endblock %}

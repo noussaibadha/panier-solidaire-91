@@ -1,0 +1,15 @@
+{% extends "layouts/desktop.html" %}
+{% block title %}Refuser une inscription{% endblock %}
+{% block heading %}Refuser l'inscription de {{ registration.organisation_name }}{% endblock %}
+{% block content %}
+<form method="post" novalidate class="narrow">
+  {% csrf_token %}
+  {% include "includes/form_errors.html" %}
+  {% include "includes/field.html" with field=form.reason %}
+  <div class="field{% if form.confirm.errors %} has-error{% endif %}">
+    <label><input type="checkbox" name="confirm" id="id_confirm" {% if form.confirm.value %}checked{% endif %}> {{ form.confirm.label }}</label>
+    {% for e in form.confirm.errors %}<p class="error">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="btn-row"><button class="btn danger" type="submit">Refuser l'inscription</button><a class="btn secondary" href="{% url 'accounts:registrations' %}">Annuler</a></div>
+</form>
+{% endblock %}
