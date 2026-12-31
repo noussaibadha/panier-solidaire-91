@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: panier
+          POSTGRES_PASSWORD: panier
+          POSTGRES_DB: panier
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+
+    env:
+      DATABASE_URL: postgres://panier:panier@localhost:5432/panier
+      DJANGO_SECRET_KEY: cle-de-test-ci-jamais-utilisee-en-production-0123456789abcdef
+      DJANGO_DEBUG: "0"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Installation
+        run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Formatage
+        run: ruff format --check .
+      - name: Migrations à jour
+        run: python manage.py makemigrations --check --dry-run
+      - name: Contrôles de déploiement
+        run: python manage.py check --deploy
+      - name: Tests et couverture
+        run: |
+          coverage run manage.py test --verbosity 2
+          coverage report
