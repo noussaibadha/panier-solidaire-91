@@ -58,13 +58,15 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.accounts.context_processors.coordination",
+                "apps.accounts.context_processors.network",
             ],
         },
     },
@@ -88,6 +90,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 12},  # RG-14
     },
     {
         "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
@@ -116,3 +119,12 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 AUTH_USER_MODEL = "accounts.User"
+
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "accounts:login"
+
+NETWORK_TERRITORY = os.environ.get("PANIER_TERRITORY", "l'Essonne")
+NETWORK_SIGNATURE_CITY = os.environ.get("PANIER_SIGNATURE_CITY", "Évry-Courcouronnes")

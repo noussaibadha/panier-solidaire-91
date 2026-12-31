@@ -1,0 +1,7 @@
+{% extends "accounts/_auth_layout.html" %}
+{% block title %}Inscription enregistrée{% endblock %}
+{% block heading %}Inscription enregistrée{% endblock %}
+{% block content %}
+<div class="notice success"><p>Votre inscription a été transmise à la Coordination du Panier Solidaire 91. Connectez-vous pour connaître son statut : il s'affichera dès qu'elle sera traitée.</p></div>
+<a class="btn block" href="{% url 'accounts:login' %}">Retour à la connexion</a>
+{% endblock %}

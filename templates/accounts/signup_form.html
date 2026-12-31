@@ -1,0 +1,14 @@
+{% extends "accounts/_auth_layout.html" %}
+{% block title %}Inscription : {{ profile_label }}{% endblock %}
+{% block back %}<a class="back" href="{% url 'accounts:signup' %}" aria-label="Retour au choix du profil">&larr;</a>{% endblock %}
+{% block heading %}Inscription : {{ profile_label }}{% endblock %}
+{% block content %}
+<p>Étape 2 sur 2</p>
+<div class="progress" aria-hidden="true"><span class="w-100"></span></div>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/form_errors.html" %}
+  {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+  <button class="btn block" type="submit">Envoyer ma demande</button>
+</form>
+{% endblock %}

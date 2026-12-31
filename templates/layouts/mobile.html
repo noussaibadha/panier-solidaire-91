@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block layout %}
+<div class="mobile">
+  <header class="topbar">
+    {% block back %}{% endblock %}
+    <h1>{% block heading %}{% endblock %}</h1>
+  </header>
+  <main id="contenu" class="content" tabindex="-1">
+    {% include "includes/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block bottom_nav %}{% include "includes/bottom_nav.html" %}{% endblock %}
+</div>
+{% endblock %}
