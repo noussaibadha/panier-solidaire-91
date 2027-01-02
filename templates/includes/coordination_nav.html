@@ -1,1 +1,2 @@
 <a href="{% url 'accounts:registrations' %}" {% if nav == "registrations" %}aria-current="page"{% endif %}>Inscriptions {% if pending_count %}<span class="counter">{{ pending_count }}</span>{% endif %}</a>
+<a href="{% url 'lots:all' %}" {% if nav == "lots" %}aria-current="page"{% endif %}>Suivi des lots</a>

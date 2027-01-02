@@ -1,0 +1,12 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Annuler une réservation{% endblock %}
+{% block back %}<a class="back" href="{% url 'lots:association_detail' lot.pk %}" aria-label="Retour au lot">&larr;</a>{% endblock %}
+{% block heading %}Annuler la réservation{% endblock %}
+{% block content %}
+<p><strong>Annuler cette réservation ?</strong> Le lot redeviendra disponible pour les autres associations.</p>
+<p class="small">{{ lot.get_nature_display }}, {{ lot.merchant.name }}, {{ lot.estimated_weight_kg|floatformat:"-1" }} kg.</p>
+<div class="btn-row">
+  <a class="btn" href="{% url 'lots:association_detail' lot.pk %}">Garder</a>
+  <form class="inline" method="post">{% csrf_token %}<button class="btn danger" type="submit">Annuler la réservation</button></form>
+</div>
+{% endblock %}
