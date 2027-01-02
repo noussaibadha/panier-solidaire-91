@@ -12,5 +12,16 @@
   <dt>Conservation</dt><dd>{{ lot.get_storage_display }}</dd>
   <dt>Créneau de retrait</dt><dd>{{ lot.pickup_slot_start|date:"d/m/Y" }}, {{ lot.pickup_slot_start|time:"G\hi" }} à {{ lot.pickup_slot_end|time:"G\hi" }}</dd>
   {% if lot.description %}<dt>Contenu</dt><dd>{{ lot.description }}</dd>{% endif %}
+  {% with r=lot.active_reservation %}{% if r %}
+  <dt>Association</dt><dd>{{ r.association.name }}</dd>
+  <dt>Réservé le</dt><dd>{{ r.reserved_at|date:"d/m/Y à H\hi" }}</dd>
+  {% if r.collected_at %}<dt>Collecté le</dt><dd>{{ r.collected_at|date:"d/m/Y à H\hi" }}</dd>{% endif %}
+  {% endif %}{% endwith %}
+  {% if lot.handover %}<dt>Poids réel</dt><dd>{{ lot.handover.actual_weight_kg|floatformat:"-1" }} kg</dd>
+  <dt>Valeur confirmée</dt><dd>{{ lot.handover.confirmed_value|floatformat:"-2" }} €</dd>
+  <dt>Remise confirmée le</dt><dd>{{ lot.handover.confirmed_at|date:"d/m/Y à H\hi" }}</dd>{% endif %}
 </dl>
+{% if lot.status == "collected" and not lot.handover %}<div class="notice"><p>La remise n'est pas encore confirmée : confirmez le poids réel et la valeur pour l'attestation de don.</p></div>
+<a class="btn block" href="{% url 'lots:handover' lot.pk %}">Confirmer la remise</a>{% endif %}
+
 {% endblock %}

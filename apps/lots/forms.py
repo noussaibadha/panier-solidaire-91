@@ -70,3 +70,22 @@ STEPS = [
     (2, "Valeur et date limite", StepValueForm),
     (3, "Créneau de retrait", StepSlotForm),
 ]
+
+
+class HandoverForm(forms.Form):
+    """F-11 Confirmer la remise (écran 12)."""
+
+    actual_weight_kg = forms.DecimalField(
+        label="Poids réel (kg)",
+        min_value=Decimal("0.1"),
+        max_value=Decimal("5000"),
+        decimal_places=1,
+        help_text="Prérempli avec le poids estimé.",
+    )
+    confirmed_value = forms.DecimalField(
+        label="Valeur confirmée (€)",
+        min_value=Decimal("0"),
+        max_value=Decimal("100000"),
+        decimal_places=2,
+        help_text="Utilisée pour votre attestation de don.",
+    )
