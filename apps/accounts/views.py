@@ -32,6 +32,8 @@ def home(request):
         return redirect("accounts:status")
     if user.is_coordination:
         return redirect("accounts:registrations")
+    if user.is_merchant:
+        return redirect("lots:my_lots")
     return redirect("accounts:account")
 
 
