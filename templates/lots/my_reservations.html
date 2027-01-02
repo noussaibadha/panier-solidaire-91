@@ -1,0 +1,22 @@
+{% extends "layouts/mobile.html" %}
+{% block title %}Mes réservations{% endblock %}
+{% block heading %}Mes réservations{% endblock %}
+{% block content %}
+{% if not to_collect and not history %}
+<div class="notice"><p>Vous n'avez aucune réservation en cours.</p><a class="btn" href="{% url 'lots:available' %}">Voir les lots disponibles</a></div>
+{% else %}
+<h2>À collecter ({{ to_collect|length }})</h2>
+{% if to_collect %}<ul class="messages">{% for r in to_collect %}{% with lot=r.lot %}
+<li class="card"><div class="card-head"><p class="card-title">{{ lot.get_nature_display }}</p>{% include "includes/status.html" with status="reserved" label="Réservé par vous" %}</div>
+<p class="meta">{{ lot.merchant.name }}, {{ lot.merchant.commune }}</p>
+<p class="meta">Créneau de retrait : {{ lot.pickup_slot_start|date:"d/m" }}, {{ lot.pickup_slot_start|time:"G\hi" }} à {{ lot.pickup_slot_end|time:"G\hi" }}</p>
+<div class="btn-row"><form class="inline" method="post" action="{% url 'lots:collect' lot.pk %}">{% csrf_token %}<button class="btn" type="submit">Confirmer la collecte<span class="visually-hidden"> : {{ lot.get_nature_display }}, {{ lot.merchant.name }}</span></button></form>
+<a class="btn secondary" href="{% url 'lots:association_detail' lot.pk %}">Détail<span class="visually-hidden"> : {{ lot.get_nature_display }}, {{ lot.merchant.name }}</span></a></div></li>
+{% endwith %}{% endfor %}</ul>{% else %}<p>Aucun lot à collecter.</p>{% endif %}
+<h2>Historique</h2>
+{% if history %}<ul class="messages">{% for r in history %}{% with lot=r.lot %}
+<li class="card"><a class="card-link" href="{% url 'lots:association_detail' lot.pk %}"><div class="card-head"><p class="card-title">{{ lot.get_nature_display }}</p>{% include "includes/status.html" with status=lot.status label=lot.get_status_display %}</div>
+<p class="meta">{{ lot.merchant.name }}, {{ lot.estimated_weight_kg|floatformat:"-1" }} kg, {{ lot.pickup_slot_start|date:"d/m" }}</p></a></li>
+{% endwith %}{% endfor %}</ul>{% else %}<p>Aucun lot collecté pour l'instant.</p>{% endif %}
+{% endif %}
+{% endblock %}

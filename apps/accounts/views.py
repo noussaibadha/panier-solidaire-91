@@ -34,7 +34,7 @@ def home(request):
         return redirect("accounts:registrations")
     if user.is_merchant:
         return redirect("lots:my_lots")
-    return redirect("accounts:account")
+    return redirect("lots:available")
 
 
 @login_required

@@ -139,7 +139,7 @@ def my_lots(request):
         lots = lots.filter(status=current)
     else:
         current = ""
-    page = Paginator(lots, PAGE_SIZE).get_page(request.GET.get("page"))
+    page = Paginator(lots.with_active_reservation(), PAGE_SIZE).get_page(request.GET.get("page"))
     return render(
         request,
         "lots/my_lots.html",
